@@ -1,99 +1,51 @@
-<p>이 문서는 새로운 팀원이 프로젝트의 코드 작성 규칙을 빠르게 이해하고 동일한 기준으로 개발할 수 있도록 작성되었습니다.<br>
-규칙 변경이 필요한 경우 개인 판단으로 변경하지 않고 팀 논의를 거쳐 문서를 함께 수정합니다.</p>
-<h2><strong>1. IntelliJ 코드 스타일 설정</strong></h2>
-<ul>
-<li>IntelliJ <code>Code Style - Java - Schema</code>에서 <strong>WootecoStyle</strong>을 적용해 코드 스타일을 일괄 통일한다.
-<ul>
-<li>🔗 <a href="https://github.com/woowacourse/woowacourse-docs/blob/main/styleguide/java/intellij-java-wooteco-style.xml">intellij-java-wooteco-style.xml</a></li>
-</ul>
-</li>
-</ul>
-<hr>
-<h2>2. 패키지 구조</h2>
-<h3>2.1 기본 구조</h3>
-<p>최상위 패키지를 도메인으로 나누고, 각 도메인 내부를 계층별로 구분합니다.</p>
-<p>특정 도메인에 종속되지 않는 공통 코드는 <code>global</code>에 배치합니다.</p>
-<pre><code>com.yeogidam
-├── member
-│   ├── controller
-│   ├── service
-│   ├── domain
-│   ├── repository
-│   ├── dto
-│   │   ├── request
-│   │   └── response
-│   └── exception
-└── global
-    ├── config
-    ├── exception
-    ├── interceptor
-    ├── resolver
-    └── common
-</code></pre>
-<blockquote>
-<p>여기담은 도메인 우선 패키지 구조를 사용합니다.</p>
-<p>관련 기능을 하나의 도메인 아래에서 확인할 수 있어 코드의 위치와 책임을 파악하기 쉽습니다.</p>
-</blockquote>
-<h3>2.2 계층별 책임</h3>
+이 문서는 새로운 팀원이 프로젝트의 코드 작성 규칙을 빠르게 이해하고 동일한 기준으로 개발할 수 있도록 작성되었습니다.
 
-계층 | 책임
--- | --
-controller | HTTP 요청 수신, 입력값 검증 및 응답 반환
-service | 유스케이스 흐름과 트랜잭션 관리
-domain | 핵심 비즈니스 규칙과 상태 관리
-repository | 데이터 저장 및 조회
-dto | API 요청 및 응답 형식 정의
-exception | 도메인별 예외 정의
-global | 설정, 전역 예외 처리 등 도메인 비종속 코드
-
-
-<p>Service 테스트에서는 mocking을 지양하고 외부 API와 같은 외부 의존성만 mock 처리합니다.</p>
-<p>프레임워크나 라이브러리가 보장하는 기본 동작을 중복해서 테스트하지 않습니다.</p>
-<blockquote>
-<p>MySQL 전용 문법이나 동작을 사용하는 경우 H2 테스트만으로 차이를 발견하지 못할 수 있습니다. 데이터베이스에 종속된 기능은 별도의 통합 테스트 필요 여부를 검토합니다.</p>
-</blockquote>
-<h3>8.2 테스트 메서드명</h3>
-<p>테스트 메서드명은 한글로 작성합니다. 추가 설명이 필요한 경우 <code>@DisplayName</code>을 사용합니다.</p>
-<p>예외 검증 테스트는 <code>~_예외가_발생한다</code> 형식으로 작성합니다.</p>
-<pre><code>@Test
-void 사용자를_생성한다() {
-    // given
-
-    // when
-
-    // then
-}
-
-@Test
-void 존재하지_않는_상품이면_예외가_발생한다() {
-    // when &amp; then
-}
-</code></pre>
-<h3>8.3 테스트 작성 규칙</h3>
-<ul>
-<li><code>given</code>, <code>when</code>, <code>then</code> 주석으로 테스트 문맥을 구분합니다.</li>
-<li><code>when</code>과 <code>then</code>이 하나의 구문이면 <code>// when &amp; then</code>을 사용합니다.</li>
-<li>여러 값을 함께 검증할 때는 <code>assertAll</code>을 사용합니다.</li>
-<li>반복해서 사용하는 테스트 데이터는 <code>XXXFixture</code> 클래스로 관리합니다.</li>
-</ul>
-<hr>
-<h2>9. 프로젝트 설정</h2>
-<h3>9.1 설정 파일</h3>
-<ul>
-<li>설정 파일은 <code>application.yml</code>을 사용합니다.</li>
-<li><code>application.properties</code>는 사용하지 않습니다.</li>
-<li>민감 정보는 코드나 설정 파일에 직접 작성하지 않습니다.</li>
-<li>민감 정보는 환경변수로 주입합니다.</li>
-<li>로컬 환경에서 <code>.env</code>를 사용한다면 Git에 커밋하지 않습니다.</li>
-<li>필요한 환경변수 목록은 실제 값이 제거된 <code>.env.example</code>로 공유합니다.</li>
-</ul>
-<!-- notionvc: 586b3d09-a510-4a5f-9e56-469467170013 -->이 문서는 새로운 팀원이 프로젝트의 코드 작성 규칙을 빠르게 이해하고 동일한 기준으로 개발할 수 있도록 작성되었습니다.
 규칙 변경이 필요한 경우 개인 판단으로 변경하지 않고 팀 논의를 거쳐 문서를 함께 수정합니다.
 
-## **1. IntelliJ 코드 스타일 설정**
+## 목차
 
-- IntelliJ `Code Style - Java - Schema`에서 **WootecoStyle**을 적용해 코드 스타일을 일괄 통일한다.
-    - 🔗 [intellij-java-wooteco-style.xml](https://github.com/woowacourse/woowacourse-docs/blob/main/styleguide/java/intellij-java-wooteco-style.xml)
+- [1. IntelliJ 코드 스타일 설정](#1-intellij-코드-스타일-설정)
+- [2. 패키지 구조](#2-패키지-구조)
+  - [2.1 기본 구조](#21-기본-구조)
+  - [2.2 계층별 책임](#22-계층별-책임)
+- [3. 네이밍 규칙](#3-네이밍-규칙)
+  - [3.1 기본 표기법](#31-기본-표기법)
+  - [3.2 조회 메서드](#32-조회-메서드)
+  - [3.3 Controller와 Service 메서드](#33-controller와-service-메서드)
+  - [3.4 DTO 이름](#34-dto-이름)
+- [4. 코드 포맷](#4-코드-포맷)
+  - [4.1 개행](#41-개행)
+  - [4.2 파라미터 개행](#42-파라미터-개행)
+  - [4.3 import](#43-import)
+  - [4.4 메서드 배치 순서](#44-메서드-배치-순서)
+  - [4.5 어노테이션 순서](#45-어노테이션-순서)
+- [5. 공통 작성 원칙](#5-공통-작성-원칙)
+  - [5.1 객체지향 작성 원칙](#51-객체지향-작성-원칙)
+  - [5.2 final](#52-final)
+  - [5.3 객체 생성](#53-객체-생성)
+  - [5.4 Lombok](#54-lombok)
+- [6. 계층별 작성 규칙](#6-계층별-작성-규칙)
+  - [6.1 Controller](#61-controller)
+  - [6.2 DTO](#62-dto)
+  - [6.3 API 문서화](#63-api-문서화)
+  - [6.4 Service와 트랜잭션](#64-service와-트랜잭션)
+  - [6.5 Domain과 Entity](#65-domain과-entity)
+- [7. 예외 처리와 로깅](#7-예외-처리와-로깅)
+  - [7.1 예외 구조](#71-예외-구조)
+  - [7.2 로그 레벨](#72-로그-레벨)
+- [8. 테스트](#8-테스트)
+  - [8.1 계층별 테스트 범위](#81-계층별-테스트-범위)
+  - [8.2 테스트 메서드명](#82-테스트-메서드명)
+  - [8.3 테스트 작성 규칙](#83-테스트-작성-규칙)
+- [9. 프로젝트 설정](#9-프로젝트-설정)
+  - [9.1 설정 파일](#91-설정-파일)
+
+---
+
+## 1. IntelliJ 코드 스타일 설정
+
+- IntelliJ `Code Style → Java → Schema`에서 **WootecoStyle**을 적용해 코드 스타일을 일괄 통일합니다.
+  - [intellij-java-wooteco-style.xml](https://github.com/woowacourse/woowacourse-docs/blob/main/styleguide/java/intellij-java-wooteco-style.xml)
 
 ---
 
@@ -105,7 +57,7 @@ void 존재하지_않는_상품이면_예외가_발생한다() {
 
 특정 도메인에 종속되지 않는 공통 코드는 `global`에 배치합니다.
 
-```
+```text
 com.yeogidam
 ├── member
 │   ├── controller
@@ -124,18 +76,13 @@ com.yeogidam
     └── common
 ```
 
-> 
-> 
-> 
-> 여기담은 도메인 우선 패키지 구조를 사용합니다.
-> 
-> 관련 기능을 하나의 도메인 아래에서 확인할 수 있어 코드의 위치와 책임을 파악하기 쉽습니다.
-> 
+> [!NOTE]
+> 여기담은 도메인 우선 패키지 구조를 사용합니다. 관련 기능을 하나의 도메인 아래에서 확인할 수 있어 코드의 위치와 책임을 파악하기 쉽습니다.
 
 ### 2.2 계층별 책임
 
 | 계층 | 책임 |
-| --- | --- |
+|---|---|
 | `controller` | HTTP 요청 수신, 입력값 검증 및 응답 반환 |
 | `service` | 유스케이스 흐름과 트랜잭션 관리 |
 | `domain` | 핵심 비즈니스 규칙과 상태 관리 |
@@ -153,7 +100,7 @@ com.yeogidam
 ### 3.1 기본 표기법
 
 | 대상 | 규칙 | 예시 |
-| --- | --- | --- |
+|---|---|---|
 | 클래스·인터페이스·레코드 | 명사·UpperCamelCase | `UserEmail` |
 | 메서드 | 동사로 시작·camelCase | `getLength()` |
 | 변수 | camelCase | `userEmail` |
@@ -164,14 +111,14 @@ com.yeogidam
 
 객체 이름을 메서드명에 반복하지 않습니다.
 
-```
+```java
 line.getLength();     // 권장
 line.getLineLength(); // 지양
 ```
 
 Boolean을 반환하는 메서드는 긍정문으로 작성하고 `is`, `has`, `can` 접두어를 사용합니다.
 
-```
+```java
 member.isActive();
 member.hasPermission();
 member.canParticipate();
@@ -180,7 +127,7 @@ member.canParticipate();
 ### 3.2 조회 메서드
 
 | 접두어 | 사용 기준 | 반환 방식 |
-| --- | --- | --- |
+|---|---|---|
 | `get` | 존재가 보장되는 값 조회 | 값 반환, 없으면 예외 |
 | `find` | 존재 여부가 불확실한 값 탐색 | `Optional` 또는 `null` |
 | `read` | Controller·Service의 조회 유스케이스 또는 외부 리소스 읽기 | 상황에 맞게 반환 |
@@ -188,7 +135,7 @@ member.canParticipate();
 ### 3.3 Controller와 Service 메서드
 
 | 작업 | Controller | Service |
-| --- | --- | --- |
+|---|---|---|
 | 조회 | `readXXX` | `readXXX` |
 | 등록 | `createXXX` | `createXXX` |
 | 수정 | `updateXXX` | `updateXXX` |
@@ -213,7 +160,7 @@ member.canParticipate();
 - 인터페이스의 메서드 선언 사이는 빈 줄로 구분합니다.
 - 스트림 체이닝은 점마다 개행합니다.
 
-```
+```java
 return reservations.stream()
         .map(this::toResponse)
         .toList();
@@ -225,7 +172,7 @@ Controller 메서드, DTO 및 도메인 객체 생성자는 각 파라미터를 
 
 그 외 메서드는 파라미터가 3개 이상이거나 한 줄이 120자를 초과하면 개행합니다.
 
-```
+```java
 public Example createExample(
         String arg1,
         String arg2,
@@ -259,7 +206,7 @@ public Example createExample(
 
 여러 어노테이션을 함께 사용할 때는 길이가 짧은 어노테이션부터 배치합니다.
 
-```
+```java
 @Valid
 @RequestBody
 ProductCreateRequest request
@@ -278,7 +225,7 @@ ProductCreateRequest request
 - 의미가 있는 숫자는 상수로 분리합니다.
 - getter와 setter를 남용하지 않고 행위 메서드로 의도를 표현합니다.
 
-```
+```java
 if (!member.isActive()) {
     return;
 }
@@ -325,7 +272,7 @@ Controller는 다음 책임만 가집니다.
 
 Controller는 응답 상태를 명확하게 드러내기 위해 `ResponseEntity<T>`를 반환합니다.
 
-```
+```java
 @PostMapping("/products")
 public ResponseEntity<ProductResponse> createProduct(
         @Valid @RequestBody ProductCreateRequest request
@@ -337,7 +284,7 @@ public ResponseEntity<ProductResponse> createProduct(
 
 REST URI는 복수형 자원명을 사용합니다.
 
-```
+```http
 GET    /users/{id}
 POST   /users
 PATCH  /users/{id}
@@ -350,7 +297,7 @@ DELETE /users/{id}
 
 DTO는 `record`로 작성하고 각 컴포넌트를 한 줄씩 작성합니다.
 
-```
+```java
 public record ProductCreateRequest(
         @NotBlank
         String name,
@@ -380,7 +327,7 @@ Service는 유스케이스의 실행 흐름을 조정하고 트랜잭션 경계�
 
 클래스에는 `@Transactional(readOnly = true)`를 기본으로 적용하고, 데이터를 생성·수정·삭제하는 메서드에는 별도의 `@Transactional`을 선언합니다.
 
-```
+```java
 @Service
 @Transactional(readOnly = true)
 public class ProductService {
@@ -405,10 +352,7 @@ public class ProductService {
 - `equals`와 `hashCode`를 재정의할 때는 식별자와 `instanceof`를 기준으로 구현합니다.
 
 > [!CAUTION]
-> 
-> 
 > 식별자가 할당되지 않은 객체를 비교하면 예상하지 못한 결과가 발생할 수 있습니다. 구현 전에 비교 대상과 객체의 생명주기를 함께 검토합니다.
-> 
 
 ---
 
@@ -434,7 +378,7 @@ public class ProductService {
 `@Slf4j`를 사용하며 상황에 따라 로그 레벨을 구분합니다.
 
 | 상황 | 레벨 |
-| --- | --- |
+|---|---|
 | 일반적인 4xx 클라이언트 오류 | `INFO` |
 | 401·403 인증 및 인가 오류 | `WARN` |
 | 5xx 서버 오류 및 외부 API 장애 | `ERROR` |
@@ -448,7 +392,7 @@ public class ProductService {
 ### 8.1 계층별 테스트 범위
 
 | 계층 | 테스트 기준 |
-| --- | --- |
+|---|---|
 | Domain | 외부 의존성이 없는 순수 단위 테스트 |
 | Service | 실제 Repository와 H2를 사용하는 통합 테스트 |
 | Repository | 직접 작성한 쿼리와 복잡한 데이터 접근 로직 검증 |
@@ -458,11 +402,8 @@ Service 테스트에서는 mocking을 지양하고 외부 API와 같은 외부 �
 
 프레임워크나 라이브러리가 보장하는 기본 동작을 중복해서 테스트하지 않습니다.
 
-> 
-> 
-> 
+> [!NOTE]
 > MySQL 전용 문법이나 동작을 사용하는 경우 H2 테스트만으로 차이를 발견하지 못할 수 있습니다. 데이터베이스에 종속된 기능은 별도의 통합 테스트 필요 여부를 검토합니다.
-> 
 
 ### 8.2 테스트 메서드명
 
@@ -470,7 +411,7 @@ Service 테스트에서는 mocking을 지양하고 외부 API와 같은 외부 �
 
 예외 검증 테스트는 `~_예외가_발생한다` 형식으로 작성합니다.
 
-```
+```java
 @Test
 void 사용자를_생성한다() {
     // given
